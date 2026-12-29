@@ -79,6 +79,15 @@
 }
 .ab-time li:hover::before { background: #FF8F71; transform: scale(1.2); }
 .ab-time li.ab-edu::before { border-style: dashed; }
+/* One orange ball that glides down the line as you scroll, instead of each dot flashing as the cursor passes over it */
+.ab-time .ab-rail { position: absolute; left: 9px; top: 8px; width: 2px; height: 0; background: #FF8F71; transform-origin: top; pointer-events: none; }
+.ab-time .ab-bead {
+  position: absolute; left: 0; top: 0; width: 20px; height: 20px; box-sizing: border-box; z-index: 1;
+  border-radius: 50%; background: #FF8F71; border: 2px solid #18191F; pointer-events: none; will-change: transform;
+}
+.ab-time.has-bead li::before { transition: background .5s ease, border-color .5s ease; }
+.ab-time.has-bead li:hover::before { background: #fff; transform: none; }
+.ab-time.has-bead li.is-past::before, .ab-time.has-bead li.is-past:hover::before { background: #FFE3DA; }
 .ab-when { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E87B35; }
 .ab-time h3 { margin: 6px 0 8px; font-size: 22px; font-weight: 800; line-height: 1.25; color: #18191F; }
 .ab-time p { margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.6; font-weight: 500; color: #4B505C; }

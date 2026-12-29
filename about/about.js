@@ -41,3 +41,41 @@
   });
 })();
 
+
+/* Where I've been: one ball glides along the line, following the scroll smoothly. */
+(function () {
+  var ol = document.querySelector('.ab-time');
+  if (!ol || !document.documentElement.classList.contains('motion')) return;
+  var items = Array.prototype.slice.call(ol.children);
+  if (items.length < 2) return;
+  var bead = document.createElement('span'), rail = document.createElement('span');
+  bead.className = 'ab-bead'; rail.className = 'ab-rail';
+  bead.setAttribute('aria-hidden', 'true'); rail.setAttribute('aria-hidden', 'true');
+  ol.appendChild(rail); ol.appendChild(bead); ol.classList.add('has-bead');
+  var stops = [], y = null, raf = 0, visible = false;
+  function measure() { stops = items.map(function (li) { return li.offsetTop + 4; }); }
+  function target() {
+    var t = window.innerHeight * 0.45 - ol.getBoundingClientRect().top - 10;
+    return Math.max(stops[0], Math.min(stops[stops.length - 1], t));
+  }
+  function paint() {
+    bead.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+    rail.style.height = Math.max(0, y - stops[0] + 4) + 'px';
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-past', stops[i] < y - 2);
+  }
+  function tick() {
+    var t = target();
+    y = y === null ? t : y + (t - y) * 0.12; /* ease toward where the scroll says it should be */
+    paint();
+    raf = (visible || Math.abs(t - y) > 0.3) ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+  measure(); y = target(); paint();
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', function () { measure(); wake(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) wake(); }).observe(ol);
+  } else { visible = true; wake(); }
+  /* the reveal animation shifts items a little at first, so measure again once things settle */
+  setTimeout(function () { measure(); wake(); }, 900);
+})();
