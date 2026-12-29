@@ -30,7 +30,7 @@
     .hero-photo-wrap { -webkit-tap-highlight-color: transparent; }
     .work-status-wrap .ws-toggle { display: inline-block; }
     .work-status-wrap .ws-toggle, .work-status-btn { -webkit-tap-highlight-color: transparent; cursor: default; }
-    /* tap or click the pill: the "Since July 2026" note pops in */
+    /* tap or click the pill: the "Since Jan 2027" note pops in */
     .work-status-wrap { position: relative; z-index: 10; }
     .work-status-tag { white-space: nowrap; }
     .work-status-wrap.is-open .work-status-tag { opacity: 1; transform: none; }
@@ -263,7 +263,7 @@
                   tabindex="-1"
                   type="button"
                 >
-                  🔵 Currently at Tata Motors Limited.
+                  🔵 Currently at IBM.
                 </button>
               </span>
 
@@ -271,7 +271,7 @@
                 class="work-status-tag rounded-full border border-gray-200 bg-white px-4 py-2
                        font-bold text-sm max-sm:hidden"
               >
-                Since July 2026 :)
+                Since Jan 2027 :)
               </span>
             </div>
 
@@ -517,7 +517,7 @@
     })();
   </script>
   <script>
-    /* "Currently at Tata Motors" pill: on phones (no hover), a tap shows the "Since July 2026" note, like hovering does on desktop */
+    /* "Currently at IBM" pill: on phones (no hover), a tap shows the "Since Jan 2027" note, like hovering does on desktop */
     (function () {
       if (window.matchMedia && matchMedia('(hover: hover)').matches) return;
       var wrap = document.querySelector('.work-status-wrap'), t = wrap && wrap.querySelector('.ws-toggle');
